@@ -1,0 +1,29 @@
+name: Build Zydis 4.1.1 DLLs
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Clone Zydis v4.1.1
+        run: git clone --recursive --branch v4.1.1 https://github.com
+      - name: Build x64 DLL
+        run: |
+          cd zydis
+          cmake -B build64 -A x64 -DZYDIS_BUILD_SHARED_LIB=ON -DZYCORE_BUILD_SHARED_LIB=OFF
+          cmake --build build64 --config Release
+      - name: Build x86 DLL
+        run: |
+          cd zydis
+          cmake -B build32 -A Win32 -DZYDIS_BUILD_SHARED_LIB=ON -DZYCORE_BUILD_SHARED_LIB=OFF
+          cmake --build build32 --config Release
+      - name: Prepare Artifacts
+        run: |
+          mkdir output\x64
+          mkdir output\x86
+          copy zydis\build64\Release\Zydis.dll output\x64\
+          copy zydis\build32\Release\Zydis.dll output\x86\
+      - name: Upload DLLs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zydis-4.1.1-DLLs
+          path: output/
