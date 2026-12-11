@@ -4,11 +4,13 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - name: Clone Zydis v4.1.1
-        shell: cmd
-        run: |
-          set USER_REPO=zyantific/zydis.git
-          git clone --recursive --branch v4.1.1 https://github.com%
+      - name: Checkout Zydis v4.1.1
+        uses: actions/checkout@v4
+        with:
+          repository: zyantific/zydis
+          ref: v4.1.1
+          submodules: recursive
+          path: zydis
       - name: Build x64 DLL
         shell: cmd
         run: |
