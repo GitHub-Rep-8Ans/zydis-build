@@ -5,18 +5,24 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Clone Zydis v4.1.1
-        run: git clone --recursive --branch v4.1.1 https://github.com
+        shell: cmd
+        run: |
+          set USER_REPO=zyantific/zydis.git
+          git clone --recursive --branch v4.1.1 https://github.com%
       - name: Build x64 DLL
+        shell: cmd
         run: |
           cd zydis
           cmake -B build64 -A x64 -DZYDIS_BUILD_SHARED_LIB=ON -DZYCORE_BUILD_SHARED_LIB=OFF
           cmake --build build64 --config Release
       - name: Build x86 DLL
+        shell: cmd
         run: |
           cd zydis
           cmake -B build32 -A Win32 -DZYDIS_BUILD_SHARED_LIB=ON -DZYCORE_BUILD_SHARED_LIB=OFF
           cmake --build build32 --config Release
       - name: Prepare Artifacts
+        shell: cmd
         run: |
           mkdir output\x64
           mkdir output\x86
